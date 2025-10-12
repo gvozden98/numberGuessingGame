@@ -25,11 +25,12 @@ public class RNGThreadKlijent extends Thread {
         while (running) {
             int number = (int) (Math.random() * 6) + 1;
             label.setText(String.valueOf(number));
+            try {
+                Thread.sleep(100);
+            } catch (Exception e) {
+            }
         }
-        try {
-            Thread.sleep(100);
-        } catch (Exception e) {
-        }
+
     }
 
     public void stopRNG() {
@@ -39,6 +40,5 @@ public class RNGThreadKlijent extends Thread {
     public boolean isRunning() {
         return running;
     }
-    
-    
+
 }

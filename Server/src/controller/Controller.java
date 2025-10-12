@@ -4,8 +4,11 @@
  */
 package controller;
 
+import domen.Igra;
 import domen.Korisnik;
 import so.LoginSO;
+import so.PocniIgruSO;
+import so.SacuvajIgruSO;
 
 /**
  *
@@ -20,6 +23,16 @@ public class Controller {
         LoginSO login = new LoginSO();
         login.executeOperation(korisnik);
         return login.getKorisnik();
+    }
+
+    public void kreirajIgru(String kombinacija, Korisnik korisnik) throws Exception {
+        PocniIgruSO pocniIgru = new PocniIgruSO(korisnik, kombinacija);
+        pocniIgru.executeOperation(korisnik);
+    }
+
+    public static void sacuvajIgru(Igra igra) throws Exception {
+        SacuvajIgruSO sacuvajIgru = new SacuvajIgruSO();
+        sacuvajIgru.execute(igra);
     }
 
 }

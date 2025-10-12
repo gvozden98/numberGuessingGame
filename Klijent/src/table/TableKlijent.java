@@ -5,6 +5,7 @@
 package table;
 
 import domen.Kombinacija;
+import java.util.LinkedList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -14,10 +15,17 @@ import javax.swing.table.AbstractTableModel;
  */
 public class TableKlijent extends AbstractTableModel {
 
-    int rb = 1;
-    public List<Kombinacija> kombinacije;
+    public List<Kombinacija> kombinacije = new LinkedList<>();
 
     public String[] columns = {"RB", "kombinacija", "pogodjeni", "promaseni"};
+
+    public TableKlijent(List<Kombinacija> kombinacije) {
+        this.kombinacije = kombinacije;
+    }
+
+    public TableKlijent() {
+
+    }
 
     @Override
     public int getRowCount() {
@@ -47,6 +55,12 @@ public class TableKlijent extends AbstractTableModel {
             default:
                 throw new AssertionError();
         }
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        String[] columns = {"rb", "kombinacija", "pogodjeni", "pogodjeni ali ne namestu", "Pol"};
+        return columns[column];
     }
 
 }

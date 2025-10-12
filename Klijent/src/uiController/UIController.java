@@ -50,7 +50,7 @@ public class UIController {
 
     }
 
-    public int proveriKombinaciju(Kombinacija k) throws Exception {
+    public Kombinacija proveriKombinaciju(Kombinacija k) throws Exception {
         Request request = new Request(k, Operacija.PROVERI_KOMBINACIJU);
         sender.send(request);
         Response response = (Response) receiver.receive();
@@ -58,7 +58,7 @@ public class UIController {
         if (response.getException() != null) {
             throw response.getException();
         } else {
-            return (Integer) response.getResult();
+            return (Kombinacija) response.getResult();
         }
 
     }

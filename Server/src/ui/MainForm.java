@@ -4,9 +4,14 @@
  */
 package ui;
 
+import controller.Controller;
+import domen.Igra;
+import domen.Kombinacija;
+import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import server.Server;
 import thread.RNGThread;
+import java.sql.*;
 
 /**
  *
@@ -80,6 +85,11 @@ public class MainForm extends javax.swing.JFrame {
         });
 
         btnSacuvaj.setText("SACUVAJ IGRU");
+        btnSacuvaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSacuvajActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -150,11 +160,29 @@ public class MainForm extends javax.swing.JFrame {
 
     private void btnPokreniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPokreniActionPerformed
         if (serverThread == null || !serverThread.isAlive()) {
-            serverThread = new Server(Integer.valueOf(jLabel1.getText()), Integer.valueOf(jLabel2.getText()), Integer.valueOf(jLabel3.getText()), Integer.valueOf(jLabel4.getText()));
+            Igra igra = new Igra();
+
+            int broj1 = Integer.valueOf(jLabel1.getText());
+            int broj2 = Integer.valueOf(jLabel2.getText());
+            int broj3 = Integer.valueOf(jLabel3.getText());
+            int broj4 = Integer.valueOf(jLabel4.getText());
+
+            igra.setKombinacija(new int[]{broj1, broj2, broj3, broj4});
+            igra.setDatum(Timestamp.valueOf(LocalDateTime.now()));
+
+            serverThread = new Server(igra);
             serverThread.start();
         }
 
     }//GEN-LAST:event_btnPokreniActionPerformed
+
+    private void btnSacuvajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSacuvajActionPerformed
+        try {
+            Controller.sacuvajIgru(serverThread.getIgra());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Greska pri cuvanju igre", "error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSacuvajActionPerformed
 
     /**
      * @param args the command line arguments

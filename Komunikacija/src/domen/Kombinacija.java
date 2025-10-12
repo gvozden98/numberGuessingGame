@@ -4,11 +4,13 @@
  */
 package domen;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Ognjen
  */
-public class Kombinacija {
+public class Kombinacija implements Serializable {
 
     private int rb;
 
@@ -16,14 +18,16 @@ public class Kombinacija {
     private int broj2;
     private int broj3;
     private int broj4;
+    private int[] celaKombinacija;
 
     private int pogodjeni;
     private int nisuPogodjeni;
+    private int idIgre;
 
     public Kombinacija() {
     }
 
-    public Kombinacija(int rb, int broj1, int broj2, int broj3, int broj4, int pogodjeni, int nisuPogodjeni) {
+    public Kombinacija(int rb, int broj1, int broj2, int broj3, int broj4, int pogodjeni, int nisuPogodjeni, int idIgre) {
         this.rb = rb;
         this.broj1 = broj1;
         this.broj2 = broj2;
@@ -31,6 +35,7 @@ public class Kombinacija {
         this.broj4 = broj4;
         this.pogodjeni = pogodjeni;
         this.nisuPogodjeni = nisuPogodjeni;
+        this.idIgre = idIgre;
     }
 
     public int getRb() {
@@ -89,9 +94,25 @@ public class Kombinacija {
         this.nisuPogodjeni = nisuPogodjeni;
     }
 
+    public int[] getCelaKombinacija() {
+        return celaKombinacija;
+    }
+
+    public void setCelaKombinacija(int[] celaKombinacija) {
+        this.celaKombinacija = celaKombinacija;
+    }
+
+    public int getIdIgre() {
+        return idIgre;
+    }
+
+    public void setIdIgre(int idIgre) {
+        this.idIgre = idIgre;
+    }
+
     @Override
     public String toString() {
-        return "Kombinacija{" + "rb=" + rb + ", broj1=" + broj1 + ", broj2=" + broj2 + ", broj3=" + broj3 + ", broj4=" + broj4 + ", pogodjeni=" + pogodjeni + ", nisuPogodjeni=" + nisuPogodjeni + '}';
+        return "Kombinacija{" + "rb=" + rb + ", broj1=" + broj1 + ", broj2=" + broj2 + ", broj3=" + broj3 + ", broj4=" + broj4 + ", celaKombinacija=" + celaKombinacija + ", pogodjeni=" + pogodjeni + ", nisuPogodjeni=" + nisuPogodjeni + '}';
     }
 
 }

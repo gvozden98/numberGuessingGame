@@ -6,6 +6,7 @@ package ui;
 
 import domen.Kombinacija;
 import domen.Korisnik;
+import java.util.LinkedList;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
@@ -25,6 +26,9 @@ public class MainForm extends javax.swing.JFrame {
     RNGThreadKlijent threadKlijent2;
     RNGThreadKlijent threadKlijent3;
     RNGThreadKlijent threadKlijent4;
+    int pokusaji = 0;
+
+    List<Kombinacija> kombinacije;
 
     /**
      * Creates new form MainForm/** Creates new form MainForm
@@ -35,6 +39,7 @@ public class MainForm extends javax.swing.JFrame {
 
     public MainForm() {
         initComponents();
+        this.kombinacije = new LinkedList<>();
     }
 
     /**
@@ -351,9 +356,27 @@ public class MainForm extends javax.swing.JFrame {
         k.setBroj2(Integer.valueOf(jLabel2.getText()));
         k.setBroj3(Integer.valueOf(jLabel3.getText()));
         k.setBroj4(Integer.valueOf(jLabel4.getText()));
+        pokusaji++;
+        int[] cela = {
+            k.getBroj1(),
+            k.getBroj2(),
+            k.getBroj3(),
+            k.getBroj4()
+        };
+
+        k.setCelaKombinacija(cela);
         try {
-            UIController.getInstance().proveriKombinaciju(k);
+            Kombinacija proverena = UIController.getInstance().proveriKombinaciju(k);
+            kombinacije.add(proverena);
+            jLabel6.setText(String.valueOf(proverena.getPogodjeni()));
+            jLabel8.setText(String.valueOf(proverena.getNisuPogodjeni()));
+            populateTable();
+            if (pokusaji == 6 && proverena.getPogodjeni() != 4) {
+                JOptionPane.showMessageDialog(this, "Izgubili ste", "Zao nam je", JOptionPane.ERROR_MESSAGE);
+                System.exit(0);
+            }
         } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Greska", "Error", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnPosaljiActionPerformed
@@ -425,7 +448,8 @@ public class MainForm extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     public void populateTable() {
-        TableKlijent tableKlijentModel = new TableKlijent();
+
+        TableKlijent tableKlijentModel = new TableKlijent(kombinacije);
         jTable1.setModel(tableKlijentModel);
     }
 }

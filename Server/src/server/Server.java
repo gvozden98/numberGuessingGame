@@ -4,6 +4,7 @@
  */
 package server;
 
+import domen.Igra;
 import java.net.ServerSocket;
 import java.net.Socket;
 import thread.ClientThread;
@@ -15,16 +16,10 @@ import ui.MainForm;
  */
 public class Server extends Thread {
 
-    int broj1;
-    int broj2;
-    int broj3;
-    int broj4;
+    private Igra igra;
 
-    public Server(int broj1, int broj2, int broj3, int broj4) {
-        this.broj1 = broj1;
-        this.broj2 = broj2;
-        this.broj3 = broj3;
-        this.broj4 = broj4;
+    public Server(Igra igra) {
+        this.igra = igra;
     }
 
     @Override
@@ -34,8 +29,8 @@ public class Server extends Thread {
 
     public void startSrver() {
         try {
+            ServerSocket ss = new ServerSocket(9000);
             while (true) {
-                ServerSocket ss = new ServerSocket(9000);
                 System.out.println("Waiting for connection!");
                 Socket clientSocket = ss.accept();
                 System.out.println("Connected!");
@@ -46,6 +41,14 @@ public class Server extends Thread {
             e.printStackTrace();
             System.out.println("Greska pri startovanju servera!");
         }
+    }
+
+    public Igra getIgra() {
+        return igra;
+    }
+
+    public void setIgra(Igra igra) {
+        this.igra = igra;
     }
 
 }

@@ -10,5 +10,6 @@ package komunikacija;
  */
 public enum Operacija {
     LOGIN,
-    PROVERI_KOMBINACIJU
+    PROVERI_KOMBINACIJU,
+    SACUVAJ_IGRU
 }

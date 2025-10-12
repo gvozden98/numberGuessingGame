@@ -8,6 +8,7 @@ import controller.Controller;
 import domen.Kombinacija;
 import domen.Korisnik;
 import java.net.Socket;
+import static komunikacija.Operacija.PROVERI_KOMBINACIJU;
 import komunikacija.Receiver;
 import komunikacija.Request;
 import komunikacija.Response;
@@ -27,10 +28,7 @@ public class ClientThread extends Thread {
     private Request request;
     private Response response;
     private Controller controller;
-    private int broj1;
-    private int broj2;
-    private int broj3;
-    private int broj4;
+    private Korisnik korisnik;
 
     public ClientThread(Socket client, Server server) {
         this.client = client;
@@ -42,31 +40,53 @@ public class ClientThread extends Thread {
 
     @Override
     public void run() {
+        int brojPokusaja = 0;
         while (true) {
-            int tacni = 0;
             try {
                 Request request = (Request) receiver.receive();
                 Response response = new Response();
+
                 try {
                     switch (request.getOperation()) {
                         case LOGIN:
-                            response.setResult(controller.login((Korisnik) request.getArgument()));
+                            korisnik = controller.login((Korisnik) request.getArgument());
+                            server.getIgra().setKorisnik(korisnik);
+                            response.setResult(korisnik);
                             break;
                         case PROVERI_KOMBINACIJU:
+                            brojPokusaja++;
+
                             Kombinacija k = (Kombinacija) request.getArgument();
-                            if (k.getBroj1() == broj1) {
-                                tacni++;
+                            int tacni = 0;
+                            int tacniNeNaMestu = 0;
+                            boolean[] usedSecret = new boolean[4];
+                            boolean[] usedGuess = new boolean[4];
+
+                            for (int i = 0; i < k.getCelaKombinacija().length; i++) {
+                                if (k.getCelaKombinacija()[i] == server.getIgra().getKombinacija()[i]) {
+                                    tacni++;
+                                    usedSecret[i] = true;
+                                    usedGuess[i] = true;
+                                }
                             }
-                            if (k.getBroj2() == broj2) {
-                                tacni++;
+                            for (int i = 0; i < 4; i++) {
+                                if (usedGuess[i]) {
+                                    continue; // already matched
+                                }
+                                for (int j = 0; j < 4; j++) {
+                                    if (!usedSecret[j] && k.getCelaKombinacija()[i] == server.getIgra().getKombinacija()[j]) {
+                                        tacniNeNaMestu++;
+                                        usedSecret[j] = true;
+                                        break;
+                                    }
+                                }
                             }
-                            if (k.getBroj3() == broj3) {
-                                tacni++;
-                            }
-                            if (k.getBroj3() == broj3) {
-                                tacni++;
-                            }
-                            response.setResult(tacni);
+                            k.setPogodjeni(tacni);
+                            k.setNisuPogodjeni(tacniNeNaMestu);
+                            server.getIgra().getPokusaji().add(k);
+                            response.setResult(k);
+                            break;
+
                         default:
                             throw new AssertionError();
                     }
